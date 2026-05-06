@@ -1,7 +1,7 @@
 import UserLayout from '@/Layouts/UserLayout';
 import { Head } from '@inertiajs/react';
 import { motion } from 'framer-motion';
-import { Trophy, ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useState } from 'react';
 
 const styles = `
@@ -23,6 +23,7 @@ const styles = `
 .kc-item:last-child { border-bottom:none; }
 
 .kc-badge {
+  display:inline-block;
   font-size:10px;
   letter-spacing:.12em;
   padding:5px 12px;
@@ -38,15 +39,6 @@ const styles = `
 `;
 
 export default function ResultsIndex({ results }) {
-    const bestRank = results.length > 0
-        ? Math.min(...results.filter(r=>r.rank).map(r=>r.rank))
-        : null;
-    const avgScore = results.length > 0 && results.some(r=>r.final_score)
-        ? (results.filter(r=>r.final_score)
-                  .reduce((a,b)=>a+b.final_score,0)
-           / results.filter(r=>r.final_score).length).toFixed(1)
-        : null;
-
     return (
         <UserLayout header="Hasil Penilaian">
             <Head title="Hasil Penilaian" />
@@ -67,7 +59,6 @@ export default function ResultsIndex({ results }) {
                         width:3,
                         background:'#c9a84c'
                     }} />
-
                     <h1 className="kc-display" style={{ fontSize:36, color:'#fff' }}>
                         Hasil <em style={{ color:'#c9a84c' }}>Penilaian</em>
                     </h1>
@@ -100,16 +91,21 @@ export default function ResultsIndex({ results }) {
     );
 }
 
-/* ITEM */
 function ResultItem({ result }) {
-
     const [open, setOpen] = useState(false);
 
-    const score = result.final_score ?? 0;
-    const rank  = result.rank;
+    const score      = result.final_score ?? 0;
+    const rank       = result.rank;
 
-    const scores = result.submission?.scores ?? [];
+    // Controller mengirim 'registration' sebagai objek EventRegistration
+    // yang sudah punya relasi event & category langsung (bukan nested)
+    const reg        = result.registration;
+    const eventTitle = reg?.event?.title    ?? '-';
+    const catName    = reg?.category?.name  ?? '-';
+    const submission = result.submission;
 
+    // Kelompokkan skor per kriteria
+    const scores = submission?.scores ?? [];
     const byKriteria = scores.reduce((acc, s) => {
         const key = s.criteria?.name ?? 'Lainnya';
         if (!acc[key]) acc[key] = [];
@@ -117,9 +113,9 @@ function ResultItem({ result }) {
         return acc;
     }, {});
 
-    const kriteria = Object.entries(byKriteria).map(([n, v]) => ({
-        name:n,
-        avg: v.reduce((a,b)=>a+b,0)/v.length
+    const kriteria = Object.entries(byKriteria).map(([name, vals]) => ({
+        name,
+        avg: vals.reduce((a, b) => a + b, 0) / vals.length,
     }));
 
     return (
@@ -128,27 +124,30 @@ function ResultItem({ result }) {
             animate={{ opacity:1, y:0 }}
             className="kc-item"
         >
-
             <div style={{ display:'flex', justifyContent:'space-between', gap:20 }}>
 
                 {/* LEFT */}
                 <div style={{ flex:1 }}>
 
                     <p style={{ fontSize:15, fontWeight:500 }}>
-                        {result.registration.event.title}
+                        {eventTitle}
                     </p>
 
                     <p style={{ fontSize:12, color:'#9a9a9a', marginTop:4 }}>
-                        {result.registration.category.name}
+                        {catName}
                     </p>
 
-                    {result.submission && (
+                    {submission ? (
                         <p style={{ fontSize:12, marginTop:6 }}>
-                            Karya: <b>{result.submission.title}</b>
+                            Karya: <b>{submission.title}</b>
+                        </p>
+                    ) : (
+                        <p style={{ fontSize:12, color:'#9a9a9a', marginTop:6 }}>
+                            Belum ada karya yang dinilai.
                         </p>
                     )}
 
-                    {/* DETAIL */}
+                    {/* DETAIL KRITERIA */}
                     {kriteria.length > 0 && (
                         <div style={{ marginTop:12 }}>
                             <button
@@ -158,23 +157,29 @@ function ResultItem({ result }) {
                                     color:'#c9a84c',
                                     display:'flex',
                                     alignItems:'center',
-                                    gap:4
-                                }}>
+                                    gap:4,
+                                    background:'none',
+                                    border:'none',
+                                    cursor:'pointer',
+                                    padding:0,
+                                }}
+                            >
                                 {open ? <ChevronUp size={14}/> : <ChevronDown size={14}/>}
                                 Detail Penilaian
                             </button>
 
                             {open && (
                                 <div style={{ marginTop:10 }}>
-                                    {kriteria.map((k,i)=>(
+                                    {kriteria.map((k, i) => (
                                         <div key={i} style={{
                                             display:'flex',
                                             justifyContent:'space-between',
                                             fontSize:12,
-                                            padding:'4px 0'
+                                            padding:'4px 0',
+                                            borderBottom:'1px solid #f5f5f5',
                                         }}>
-                                            <span>{k.name}</span>
-                                            <span>{k.avg.toFixed(1)}</span>
+                                            <span style={{ color:'#555' }}>{k.name}</span>
+                                            <span style={{ fontWeight:500 }}>{k.avg.toFixed(1)}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -185,18 +190,16 @@ function ResultItem({ result }) {
                 </div>
 
                 {/* RIGHT */}
-                <div style={{ textAlign:'right' }}>
+                <div style={{ textAlign:'right', flexShrink:0 }}>
 
-                    {/* RANK */}
                     {rank && (
                         <div className="kc-badge" style={{ marginBottom:10 }}>
                             #{rank}
                         </div>
                     )}
 
-                    {/* SCORE */}
                     <div className="kc-display kc-score">
-                        {score.toFixed(1)}
+                        {score > 0 ? score.toFixed(1) : '—'}
                     </div>
                     <div style={{ fontSize:11, color:'#9a9a9a' }}>
                         Skor
@@ -205,7 +208,6 @@ function ResultItem({ result }) {
                 </div>
 
             </div>
-
         </motion.div>
     );
 }

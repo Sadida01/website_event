@@ -201,10 +201,13 @@ export default function EventCreate() {
         const crits = [...data.criteria]; crits[i][field] = value; setData('criteria', crits);
     };
 
-    function submit(e) {
-        e.preventDefault();
-        post(route('admin.events.store'));
-    }
+    // Sesudah
+function submit(e) {
+    e.preventDefault();
+    post(route('admin.events.store'), {
+        forceFormData: true,
+    });
+}
 
     return (
         <AdminLayout header="Buat Event Baru">
