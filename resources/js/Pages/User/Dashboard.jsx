@@ -22,11 +22,14 @@ const styles = `
   .kc-stat-card {
     background: #fff;
     border: 1px solid #e8e4de;
-    padding: 28px 24px;
+    padding: 20px 16px;
     position: relative;
     overflow: hidden;
     transition: border-color 0.25s, transform 0.25s;
     cursor: default;
+  }
+  @media (min-width: 768px) {
+    .kc-stat-card { padding: 28px 24px; }
   }
   .kc-stat-card:hover { border-color: #c9a84c; transform: translateY(-3px); }
   .kc-stat-card::after {
@@ -51,22 +54,25 @@ const styles = `
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 28px;
+    padding: 16px 20px;
     border-bottom: 1px solid #e8e4de;
+  }
+  @media (min-width: 768px) {
+    .kc-panel-header { padding: 20px 28px; }
   }
 
   .kc-reg-item {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 16px 0;
+    gap: 12px;
+    padding: 14px 0;
     border-bottom: 1px solid #f0ece6;
     transition: all 0.2s;
   }
   .kc-reg-item:last-child { border-bottom: none; }
 
   .kc-ann-item {
-    padding: 16px 0;
+    padding: 14px 0;
     border-bottom: 1px solid #f0ece6;
     transition: all 0.2s;
     cursor: default;
@@ -81,15 +87,16 @@ const styles = `
     gap: 6px;
     background: #1a1a1a;
     color: #fff;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 7px 14px;
+    padding: 6px 12px;
     border: none;
     cursor: pointer;
     transition: background 0.2s;
     text-decoration: none;
+    white-space: nowrap;
   }
   .kc-upload-btn:hover { background: #c9a84c; color: #1a1a1a; }
 
@@ -104,7 +111,7 @@ const styles = `
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 7px 14px;
+    padding: 8px 16px;
     border: none;
     cursor: pointer;
     transition: background 0.2s;
@@ -124,17 +131,153 @@ const styles = `
     gap: 6px;
     font-weight: 500;
     transition: color 0.2s;
+    white-space: nowrap;
   }
   .kc-view-all:hover { color: #b8943e; }
 
   .kc-empty {
     text-align: center;
-    padding: 48px 24px;
+    padding: 40px 20px;
   }
 
-  @media (max-width: 768px) {
-    .kc-panel-header { padding: 16px 20px; }
+  /* ── STAT GRID ── */
+  .kc-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: #e8e4de;
+    margin-bottom: 20px;
   }
+  @media (min-width: 768px) {
+    .kc-stat-grid {
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 32px;
+    }
+  }
+
+  /* ── BOTTOM PANELS ── */
+  .kc-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: #e8e4de;
+  }
+  @media (min-width: 1024px) {
+    .kc-bottom-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ── STAT VALUE & LABEL ── */
+  .kc-stat-value {
+    font-size: 36px;
+    font-weight: 300;
+    color: #1a1a1a;
+    line-height: 1;
+  }
+  @media (min-width: 768px) {
+    .kc-stat-value { font-size: 48px; }
+  }
+
+  /* ── GREETING ── */
+  .kc-greeting {
+    background: #0e0e0e;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 24px;
+  }
+  @media (min-width: 768px) {
+    .kc-greeting {
+      padding: 40px 40px;
+      margin-bottom: 32px;
+    }
+  }
+
+  .kc-greeting-title {
+    font-size: 28px;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 6px 0 4px;
+  }
+  @media (min-width: 768px) {
+    .kc-greeting-title { font-size: 40px; margin: 8px 0 6px; }
+  }
+
+  .kc-greeting-sub {
+    font-size: 12px;
+    color: #5a5a5a;
+    font-weight: 300;
+  }
+
+  .kc-emoji-float {
+    font-size: 44px;
+  }
+  @media (min-width: 768px) {
+    .kc-emoji-float { font-size: 64px; }
+  }
+
+  /* ── FLOW PANEL ── */
+  .kc-flow-panel {
+    margin-bottom: 20px;
+  }
+  @media (min-width: 768px) {
+    .kc-flow-panel { margin-bottom: 32px; }
+  }
+
+  /* ── PANEL CONTENT PADDING ── */
+  .kc-panel-body {
+    padding: 8px 20px 20px;
+  }
+  @media (min-width: 768px) {
+    .kc-panel-body { padding: 8px 28px 28px; }
+  }
+
+  /* ── MOBILE FLOW ── */
+  .kc-mobile-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 20px;
+  }
+  @media (min-width: 768px) {
+    .kc-mobile-flow { display: none !important; }
+  }
+
+  /* ── DESKTOP FLOW ── */
+  .kc-desktop-flow {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .kc-desktop-flow {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      padding: 32px 28px;
+    }
+  }
+
+  /* ── REG ITEM TEXT ── */
+  .kc-reg-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (min-width: 480px) {
+    .kc-reg-title { font-size: 13px; }
+  }
+
+  /* ── ANNOUNCEMENT LEFT BORDER ── */
+  .kc-ann-item { transition: padding-left 0.2s; }
 `;
 
 // ── Animation variants ──────────────────────────────────────────────────────
@@ -177,16 +320,7 @@ export default function Dashboard({ registrations, announcements }) {
                     initial={{ opacity: 0, y: -16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
-                    style={{
-                        background: '#0e0e0e',
-                        padding: '40px 40px',
-                        marginBottom: 32,
-                        position: 'relative',
-                        overflow: 'hidden',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                    }}>
+                    className="kc-greeting">
 
                     {/* Gold left accent */}
                     <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, background: '#c9a84c' }} />
@@ -202,10 +336,10 @@ export default function Dashboard({ registrations, announcements }) {
                         <span style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500 }}>
                             ✦ Selamat Datang Kembali
                         </span>
-                        <h1 className="kc-display" style={{ fontSize: 40, fontWeight: 300, color: '#fff', lineHeight: 1.05, letterSpacing: '-0.02em', margin: '8px 0 6px' }}>
+                        <h1 className="kc-display kc-greeting-title">
                             Dashboard <em style={{ fontStyle: 'italic', color: '#c9a84c' }}>Peserta</em>
                         </h1>
-                        <p style={{ fontSize: 13, color: '#5a5a5a', fontWeight: 300 }}>
+                        <p className="kc-greeting-sub">
                             Pantau status pendaftaran dan karya kamu di sini.
                         </p>
                     </div>
@@ -213,8 +347,8 @@ export default function Dashboard({ registrations, announcements }) {
                     <motion.div
                         animate={{ rotate: [0, 8, -4, 0], y: [0, -8, 0] }}
                         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-                        className="hidden md:block"
-                        style={{ fontSize: 64, position: 'relative', zIndex: 1 }}>
+                        className="kc-emoji-float"
+                        style={{ position: 'relative', zIndex: 1, flexShrink: 0, marginLeft: 16 }}>
                         🪁
                     </motion.div>
                 </motion.div>
@@ -222,21 +356,20 @@ export default function Dashboard({ registrations, announcements }) {
                 {/* ══ STAT CARDS ══ */}
                 <motion.div
                     initial="hidden" animate="show" variants={stagger}
-                    style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 1, background: '#e8e4de', marginBottom: 32 }}
-                    className="grid-cols-2 lg:grid-cols-4">
+                    className="kc-stat-grid">
                     {stats.map((s, i) => (
                         <motion.div key={i} variants={fadeUp} className="kc-stat-card">
                             {/* Large background number */}
                             <div className="kc-display" style={{
-                                position: 'absolute', top: -8, right: 12,
-                                fontSize: 72, fontWeight: 300,
+                                position: 'absolute', top: -8, right: 10,
+                                fontSize: 56, fontWeight: 300,
                                 color: '#f5f1eb', lineHeight: 1,
                                 userSelect: 'none', pointerEvents: 'none'
                             }}>{s.value}</div>
 
-                            <s.icon size={18} color={s.accent} style={{ marginBottom: 16 }} />
-                            <div className="kc-display" style={{ fontSize: 48, fontWeight: 300, color: '#1a1a1a', lineHeight: 1 }}>{s.value}</div>
-                            <div style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#9a9a9a', marginTop: 8, fontWeight: 500 }}>{s.label}</div>
+                            <s.icon size={16} color={s.accent} style={{ marginBottom: 12 }} />
+                            <div className="kc-display kc-stat-value">{s.value}</div>
+                            <div style={{ fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#9a9a9a', marginTop: 6, fontWeight: 500 }}>{s.label}</div>
                         </motion.div>
                     ))}
                 </motion.div>
@@ -246,43 +379,38 @@ export default function Dashboard({ registrations, announcements }) {
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.15 }}
-                    className="kc-panel"
-                    style={{ marginBottom: 32 }}>
+                    className="kc-panel kc-flow-panel">
 
                     <div className="kc-panel-header">
                         <div>
                             <span style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500 }}>
                                 ✦ Panduan Peserta
                             </span>
-                            <h2 className="kc-display" style={{ fontSize: 22, fontWeight: 400, color: '#1a1a1a', marginTop: 2 }}>
+                            <h2 className="kc-display" style={{ fontSize: 20, fontWeight: 400, color: '#1a1a1a', marginTop: 2 }}>
                                 Alur Kompetisi
                             </h2>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                            <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#c9a84c', animation: 'pulse 2s infinite' }} />
-                            <span style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9a9a9a', fontWeight: 500 }}>Aktif</span>
+                            <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#c9a84c' }} />
+                            <span style={{ fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9a9a9a', fontWeight: 500 }}>Aktif</span>
                         </div>
                     </div>
 
-                    <div style={{ padding: '32px 28px' }}>
-                        {/* Desktop horizontal */}
-                        <div className="hidden md:flex" style={{ alignItems: 'flex-start', gap: 0 }}>
-                            {FLOW_STEPS.map((s, i) => (
-                                <FlowStep key={s.step} step={s} isLast={i === FLOW_STEPS.length - 1} index={i} />
-                            ))}
-                        </div>
+                    {/* Desktop horizontal */}
+                    <div className="kc-desktop-flow">
+                        {FLOW_STEPS.map((s, i) => (
+                            <FlowStep key={s.step} step={s} isLast={i === FLOW_STEPS.length - 1} index={i} />
+                        ))}
+                    </div>
 
-                        {/* Mobile vertical */}
-                        <div className="md:hidden" style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-                            {FLOW_STEPS.map((s, i) => (
-                                <FlowStepMobile key={s.step} step={s} isLast={i === FLOW_STEPS.length - 1} index={i} />
-                            ))}
-                        </div>
+                    {/* Mobile vertical — 2-column grid layout */}
+                    <div className="kc-mobile-flow">
+                        <FlowStepsMobileGrid steps={FLOW_STEPS} />
                     </div>
                 </motion.div>
 
                 {/* ══ PENDAFTARAN + PENGUMUMAN ══ */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1, background: '#e8e4de' }} className="grid-cols-1 lg:grid-cols-2">
+                <div className="kc-bottom-grid">
 
                     {/* PENDAFTARAN */}
                     <motion.div
@@ -292,22 +420,22 @@ export default function Dashboard({ registrations, announcements }) {
                         className="kc-panel">
 
                         <div className="kc-panel-header">
-                            <div>
+                            <div style={{ minWidth: 0 }}>
                                 <span style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500 }}>Aktifitas</span>
-                                <h2 className="kc-display" style={{ fontSize: 22, fontWeight: 400, color: '#1a1a1a', marginTop: 2 }}>
+                                <h2 className="kc-display" style={{ fontSize: 20, fontWeight: 400, color: '#1a1a1a', marginTop: 2 }}>
                                     Pendaftaran Saya
                                 </h2>
                             </div>
-                            <Link href={route('user.registrations.index')} className="kc-view-all">
-                                Lihat Semua <ArrowRight size={12} />
+                            <Link href={route('user.registrations.index')} className="kc-view-all" style={{ flexShrink: 0, marginLeft: 12 }}>
+                                Semua <ArrowRight size={11} />
                             </Link>
                         </div>
 
-                        <div style={{ padding: '8px 28px 28px' }}>
+                        <div className="kc-panel-body">
                             {registrations.length === 0 ? (
                                 <div className="kc-empty">
                                     <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 3, repeat: Infinity }}
-                                        style={{ fontSize: 40, marginBottom: 12 }}>📋</motion.div>
+                                        style={{ fontSize: 36, marginBottom: 12 }}>📋</motion.div>
                                     <p style={{ fontSize: 13, color: '#9a9a9a', fontWeight: 300, marginBottom: 20 }}>
                                         Belum ada pendaftaran.
                                     </p>
@@ -324,7 +452,7 @@ export default function Dashboard({ registrations, announcements }) {
                             )}
                             {registrations.length > 4 && (
                                 <Link href={route('user.registrations.index')}
-                                    style={{ fontSize: 12, color: '#c9a84c', textDecoration: 'none', display: 'block', textAlign: 'center', paddingTop: 16, letterSpacing: '0.08em' }}>
+                                    style={{ fontSize: 12, color: '#c9a84c', textDecoration: 'none', display: 'block', textAlign: 'center', paddingTop: 14, letterSpacing: '0.08em' }}>
                                     +{registrations.length - 4} pendaftaran lainnya →
                                 </Link>
                             )}
@@ -339,29 +467,31 @@ export default function Dashboard({ registrations, announcements }) {
                         className="kc-panel">
 
                         <div className="kc-panel-header">
-                            <div>
+                            <div style={{ minWidth: 0 }}>
                                 <span style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500 }}>Terbaru</span>
-                                <h2 className="kc-display" style={{ fontSize: 22, fontWeight: 400, color: '#1a1a1a', marginTop: 2 }}>
+                                <h2 className="kc-display" style={{ fontSize: 20, fontWeight: 400, color: '#1a1a1a', marginTop: 2 }}>
                                     Pengumuman
                                 </h2>
                             </div>
                             {announcements.length > 0 && (
                                 <div style={{
                                     background: '#1a1a1a', color: '#fff',
-                                    fontSize: 11, fontWeight: 500,
+                                    fontSize: 10, fontWeight: 500,
                                     letterSpacing: '0.1em',
-                                    padding: '4px 12px',
+                                    padding: '4px 10px',
+                                    flexShrink: 0,
+                                    marginLeft: 12,
                                 }}>
                                     {announcements.length} baru
                                 </div>
                             )}
                         </div>
 
-                        <div style={{ padding: '8px 28px 28px' }}>
+                        <div className="kc-panel-body">
                             {announcements.length === 0 ? (
                                 <div className="kc-empty">
                                     <motion.div animate={{ rotate: [0, 10, -5, 0] }} transition={{ duration: 4, repeat: Infinity }}
-                                        style={{ fontSize: 40, marginBottom: 12 }}>📢</motion.div>
+                                        style={{ fontSize: 36, marginBottom: 12 }}>📢</motion.div>
                                     <p style={{ fontSize: 13, color: '#9a9a9a', fontWeight: 300 }}>
                                         Belum ada pengumuman terbaru.
                                     </p>
@@ -377,6 +507,94 @@ export default function Dashboard({ registrations, announcements }) {
 
             </div>
         </UserLayout>
+    );
+}
+
+/* ══════════════════════════════
+   FLOW STEPS — Mobile 2-col grid
+══════════════════════════════ */
+function FlowStepsMobileGrid({ steps }) {
+    return (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            {steps.map((step, index) => {
+                const Icon = step.icon;
+                return (
+                    <motion.div
+                        key={step.step}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.07, duration: 0.4 }}
+                        style={{
+                            background: step.userAction ? '#fdf8ec' : step.highlight ? '#f5f5f5' : '#fafafa',
+                            border: `1px solid ${step.userAction ? '#c9a84c' : '#e8e4de'}`,
+                            padding: '14px 12px',
+                            position: 'relative',
+                        }}>
+
+                        {/* Step number badge */}
+                        <div style={{
+                            position: 'absolute', top: 8, right: 8,
+                            width: 16, height: 16,
+                            background: step.userAction ? '#c9a84c' : '#e8e4de',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            fontSize: 8, fontWeight: 600, color: step.userAction ? '#1a1a1a' : '#9a9a9a',
+                            fontFamily: "'DM Sans', sans-serif",
+                        }}>
+                            {step.step}
+                        </div>
+
+                        {/* Icon */}
+                        <div style={{
+                            width: 34, height: 34,
+                            background: step.userAction ? '#c9a84c' : step.highlight ? '#1a1a1a' : '#ede9e2',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center',
+                            marginBottom: 10,
+                        }}>
+                            <Icon size={15} color={step.userAction ? '#1a1a1a' : step.highlight ? '#c9a84c' : '#6b6b6b'} />
+                        </div>
+
+                        <p style={{ fontSize: 11, fontWeight: 600, color: '#1a1a1a', marginBottom: 3, lineHeight: 1.3, letterSpacing: '0.01em' }}>
+                            {step.label}
+                        </p>
+                        <p style={{ fontSize: 10, color: '#9a9a9a', fontWeight: 300, lineHeight: 1.5, marginBottom: 10 }}>
+                            {step.desc}
+                        </p>
+
+                        {/* Badge / CTA */}
+                        {step.userAction ? (
+                            <Link href={route(step.actionRoute)}
+                                style={{
+                                    display: 'inline-flex', alignItems: 'center', gap: 4,
+                                    background: '#1a1a1a', color: '#fff',
+                                    fontSize: 9, fontWeight: 500, letterSpacing: '0.1em',
+                                    textTransform: 'uppercase', padding: '5px 10px',
+                                    textDecoration: 'none',
+                                }}>
+                                {step.actionLabel} <ChevronRight size={8} />
+                            </Link>
+                        ) : step.waiting ? (
+                            <span style={{
+                                display: 'inline-flex', alignItems: 'center', gap: 4,
+                                background: '#f0ece6', color: '#b0aba3',
+                                fontSize: 9, fontWeight: 500, letterSpacing: '0.1em',
+                                textTransform: 'uppercase', padding: '5px 10px',
+                            }}>
+                                <Clock size={8} /> Tunggu
+                            </span>
+                        ) : (
+                            <span style={{
+                                display: 'inline-flex', alignItems: 'center', gap: 4,
+                                background: '#1a1a1a', color: '#c9a84c',
+                                fontSize: 9, fontWeight: 500, letterSpacing: '0.1em',
+                                textTransform: 'uppercase', padding: '5px 10px',
+                            }}>
+                                <Trophy size={8} /> Pantau
+                            </span>
+                        )}
+                    </motion.div>
+                );
+            })}
+        </div>
     );
 }
 
@@ -410,7 +628,6 @@ function FlowStep({ step, isLast, index }) {
                     <Icon size={20}
                         color={step.userAction ? '#1a1a1a' : step.highlight ? '#fff' : '#6b6b6b'} />
 
-                    {/* Step number */}
                     <span style={{
                         position: 'absolute', top: -8, right: -8,
                         width: 18, height: 18, background: '#fff',
@@ -420,7 +637,6 @@ function FlowStep({ step, isLast, index }) {
                         fontFamily: "'DM Sans', sans-serif",
                     }}>0{step.step}</span>
 
-                    {/* Waiting pulse ring */}
                     {step.waiting && (
                         <motion.span style={{
                             position: 'absolute', inset: -3,
@@ -439,7 +655,6 @@ function FlowStep({ step, isLast, index }) {
                     {step.desc}
                 </p>
 
-                {/* Badge */}
                 <div style={{ marginTop: 8 }}>
                     {step.userAction ? (
                         <Link href={route(step.actionRoute)}
@@ -476,70 +691,12 @@ function FlowStep({ step, isLast, index }) {
                 </div>
             </div>
 
-            {/* Connector */}
             {!isLast && (
                 <div style={{ display: 'flex', alignItems: 'center', paddingTop: 26, flexShrink: 0, margin: '0 2px' }}>
                     <div style={{ width: 16, height: 1, background: '#e8e4de' }} />
                     <ChevronRight size={10} color="#d0ccc6" style={{ marginLeft: -2 }} />
                 </div>
             )}
-        </motion.div>
-    );
-}
-
-/* ══════════════════════════════
-   FLOW STEP — Mobile
-══════════════════════════════ */
-function FlowStepMobile({ step, isLast, index }) {
-    const Icon = step.icon;
-    return (
-        <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: index * 0.07 }}
-            style={{ display: 'flex', alignItems: 'flex-start', gap: 16, paddingBottom: isLast ? 0 : 20 }}>
-
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 }}>
-                <div style={{
-                    width: 40, height: 40,
-                    background: step.userAction ? '#c9a84c' : step.highlight ? '#1a1a1a' : '#f0ece6',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    position: 'relative',
-                }}>
-                    <Icon size={16} color={step.userAction ? '#1a1a1a' : step.highlight ? '#fff' : '#6b6b6b'} />
-                    <span style={{
-                        position: 'absolute', top: -6, right: -6,
-                        width: 14, height: 14, background: '#fff', border: '1px solid #e8e4de',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        fontSize: 8, color: '#6b6b6b', fontFamily: "'DM Sans', sans-serif",
-                    }}>0{step.step}</span>
-                </div>
-                {!isLast && (
-                    <div style={{ width: 1, height: 24, background: '#e8e4de', marginTop: 4 }} />
-                )}
-            </div>
-
-            <div style={{ flex: 1, paddingTop: 8 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
-                    <p style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a' }}>{step.label}</p>
-                    {step.userAction && (
-                        <Link href={route(step.actionRoute)}
-                            style={{
-                                fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase',
-                                background: '#c9a84c', color: '#1a1a1a',
-                                padding: '4px 10px', textDecoration: 'none', fontWeight: 500,
-                            }}>
-                            {step.actionLabel}
-                        </Link>
-                    )}
-                    {step.waiting && (
-                        <span style={{ fontSize: 9, color: '#9a9a9a', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 500 }}>
-                            Menunggu
-                        </span>
-                    )}
-                </div>
-                <p style={{ fontSize: 12, color: '#9a9a9a', fontWeight: 300 }}>{step.desc}</p>
-            </div>
         </motion.div>
     );
 }
@@ -566,15 +723,15 @@ function RegistrationItem({ reg, index }) {
 
             {/* Status dot */}
             <div style={{
-                width: 8, height: 8, borderRadius: '50%',
+                width: 7, height: 7, borderRadius: '50%',
                 background: cfg.color, flexShrink: 0
             }} />
 
             <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a', marginBottom: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <p className="kc-reg-title">
                     {reg.event.title}
                 </p>
-                <p style={{ fontSize: 11, color: '#9a9a9a', fontWeight: 300, letterSpacing: '0.04em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <p style={{ fontSize: 10, color: '#9a9a9a', fontWeight: 300, letterSpacing: '0.04em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {reg.category.name}
                 </p>
             </div>
@@ -582,20 +739,21 @@ function RegistrationItem({ reg, index }) {
             <div style={{ flexShrink: 0 }}>
                 {isApproved && !hasSubmission ? (
                     <Link href={route('user.submissions.create', reg.id)} className="kc-upload-btn">
-                        <Upload size={11} /> Upload
+                        <Upload size={10} /> Upload
                     </Link>
                 ) : isApproved && hasSubmission ? (
                     <span style={{
-                        fontSize: 11, color: '#10b981', fontWeight: 500,
-                        letterSpacing: '0.08em', display: 'flex', alignItems: 'center', gap: 4
+                        fontSize: 10, color: '#10b981', fontWeight: 500,
+                        letterSpacing: '0.06em', display: 'flex', alignItems: 'center', gap: 4
                     }}>
-                        ✓ Uploaded
+                        ✓ Done
                     </span>
                 ) : (
                     <span style={{
-                        fontSize: 11, color: cfg.color,
-                        background: cfg.bg, padding: '4px 10px',
+                        fontSize: 10, color: cfg.color,
+                        background: cfg.bg, padding: '4px 8px',
                         fontWeight: 500, letterSpacing: '0.06em',
+                        whiteSpace: 'nowrap',
                     }}>
                         {cfg.label}
                     </span>
@@ -624,19 +782,19 @@ function AnnouncementItem({ ann, index }) {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: index * 0.08 }}
             className="kc-ann-item"
-            style={{ borderLeft: `2px solid ${cfg.accent}`, paddingLeft: 16 }}>
+            style={{ borderLeft: `2px solid ${cfg.accent}`, paddingLeft: 14 }}>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                <Icon size={12} color={cfg.accent} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4, flexWrap: 'wrap' }}>
+                <Icon size={11} color={cfg.accent} />
                 <span style={{ fontSize: 9, letterSpacing: '0.15em', textTransform: 'uppercase', color: cfg.accent, fontWeight: 500 }}>
                     {cfg.label}
                 </span>
                 {ann.event?.title && (
-                    <span style={{ fontSize: 11, color: '#c0bbb4', fontWeight: 300 }}>— {ann.event.title}</span>
+                    <span style={{ fontSize: 10, color: '#c0bbb4', fontWeight: 300 }}>— {ann.event.title}</span>
                 )}
             </div>
-            <p style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a', marginBottom: 4, lineHeight: 1.5 }}>{ann.title}</p>
-            <p style={{ fontSize: 11, color: '#c0bbb4', fontWeight: 300, letterSpacing: '0.04em' }}>
+            <p style={{ fontSize: 12, fontWeight: 500, color: '#1a1a1a', marginBottom: 4, lineHeight: 1.5 }}>{ann.title}</p>
+            <p style={{ fontSize: 10, color: '#c0bbb4', fontWeight: 300, letterSpacing: '0.04em' }}>
                 {new Date(ann.published_at).toLocaleDateString('id-ID', {
                     day: 'numeric', month: 'long', year: 'numeric'
                 })}

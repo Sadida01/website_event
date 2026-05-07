@@ -4,7 +4,7 @@ import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Logo from '@/Assets/logo.png';
 
 const styles = `
@@ -62,16 +62,6 @@ const styles = `
   .kc-btn-submit:hover:not(:disabled) { background: #b8943e; transform: translateY(-1px); }
   .kc-btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  .kc-link {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: #5a5a5a;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .kc-link:hover { color: #c9a84c; }
-
   .kc-link-gold {
     font-family: 'DM Sans', sans-serif;
     font-size: 12px;
@@ -82,13 +72,55 @@ const styles = `
     font-weight: 500;
   }
   .kc-link-gold:hover { color: #e0c070; }
+
+  /* ═══════════════════════════
+     MOBILE OVERRIDES
+     ═══════════════════════════ */
+  @media (max-width: 767px) {
+
+    /* Full-page wrapper: no centering padding, just scroll */
+    .kc-page-wrap {
+      align-items: flex-start !important;
+      padding: 0 !important;
+      min-height: 100vh !important;
+    }
+
+    /* Card: single column, no border */
+    .kc-card {
+      grid-template-columns: 1fr !important;
+      border: none !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+
+    /* Hide branding panel */
+    .kc-brand-panel { display: none !important; }
+
+    /* Form panel: full width, comfortable padding */
+    .kc-form-panel {
+      padding: 48px 24px 40px !important;
+      min-height: 100vh !important;
+      justify-content: flex-start !important;
+    }
+
+    /* Mobile logo strip (shown only on mobile) */
+    .kc-mobile-logo {
+      display: flex !important;
+    }
+
+    /* Corner labels hidden on mobile */
+    .kc-corner-label { display: none !important; }
+
+    /* Vertical gold accents hidden (irrelevant without split layout) */
+    .kc-gold-accent { display: none !important; }
+  }
 `;
 
 const fields = [
-    { id: 'name',                  label: 'Nama Lengkap',    type: 'text',     key: 'name',                  autoComplete: 'name',         placeholder: 'Nama kamu' },
-    { id: 'email',                 label: 'Alamat Email',    type: 'email',    key: 'email',                 autoComplete: 'username',     placeholder: 'nama@email.com' },
-    { id: 'password',              label: 'Kata Sandi',      type: 'password', key: 'password',              autoComplete: 'new-password', placeholder: '••••••••' },
-    { id: 'password_confirmation', label: 'Konfirmasi Sandi',type: 'password', key: 'password_confirmation', autoComplete: 'new-password', placeholder: '••••••••' },
+    { id: 'name',                  label: 'Nama Lengkap',     type: 'text',     key: 'name',                  autoComplete: 'name',         placeholder: 'Nama kamu' },
+    { id: 'email',                 label: 'Alamat Email',     type: 'email',    key: 'email',                 autoComplete: 'username',     placeholder: 'nama@email.com' },
+    { id: 'password',              label: 'Kata Sandi',       type: 'password', key: 'password',              autoComplete: 'new-password', placeholder: '••••••••' },
+    { id: 'password_confirmation', label: 'Konfirmasi Sandi', type: 'password', key: 'password_confirmation', autoComplete: 'new-password', placeholder: '••••••••' },
 ];
 
 export default function Register() {
@@ -108,17 +140,19 @@ export default function Register() {
             <Head title="Register" />
             <style>{styles}</style>
 
-            <div className="kc-reg-root" style={{
-                minHeight: '100vh',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: '#0e0e0e',
-                padding: '40px 24px',
-                position: 'relative',
-                overflow: 'hidden',
-                fontFamily: "'DM Sans', sans-serif",
-            }}>
+            <div
+                className="kc-reg-root kc-page-wrap"
+                style={{
+                    minHeight: '100vh',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    background: '#0e0e0e',
+                    padding: '40px 24px',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    fontFamily: "'DM Sans', sans-serif",
+                }}>
 
                 {/* Grain texture */}
                 <div style={{
@@ -128,19 +162,20 @@ export default function Register() {
                 }} />
 
                 {/* Gold vertical accents */}
-                <div style={{ position: 'absolute', top: 0, left: '50%', width: 1, height: '25vh', background: 'linear-gradient(to bottom, transparent, #c9a84c)', opacity: 0.25, pointerEvents: 'none' }} />
-                <div style={{ position: 'absolute', bottom: 0, left: '50%', width: 1, height: '25vh', background: 'linear-gradient(to top, transparent, #c9a84c)', opacity: 0.25, pointerEvents: 'none' }} />
+                <div className="kc-gold-accent" style={{ position: 'absolute', top: 0, left: '50%', width: 1, height: '25vh', background: 'linear-gradient(to bottom, transparent, #c9a84c)', opacity: 0.25, pointerEvents: 'none' }} />
+                <div className="kc-gold-accent" style={{ position: 'absolute', bottom: 0, left: '50%', width: 1, height: '25vh', background: 'linear-gradient(to top, transparent, #c9a84c)', opacity: 0.25, pointerEvents: 'none' }} />
 
                 {/* Corner labels */}
-                <div style={{ position: 'absolute', top: 32, left: 40, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2a2a2a', fontWeight: 500, pointerEvents: 'none' }}>
+                <div className="kc-corner-label" style={{ position: 'absolute', top: 32, left: 40, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2a2a2a', fontWeight: 500 }}>
                     Design · Fly · Compete
                 </div>
-                <div style={{ position: 'absolute', top: 32, right: 40, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2a2a2a', fontWeight: 500, pointerEvents: 'none' }}>
+                <div className="kc-corner-label" style={{ position: 'absolute', top: 32, right: 40, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2a2a2a', fontWeight: 500 }}>
                     © {new Date().getFullYear()}
                 </div>
 
                 {/* Main card */}
                 <motion.div
+                    className="kc-card"
                     initial={{ opacity: 0, y: 32 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -151,23 +186,22 @@ export default function Register() {
                         gridTemplateColumns: '1fr 1fr',
                         border: '1px solid rgba(255,255,255,0.07)',
                         overflow: 'hidden',
-                    }}
-                    className="md:grid-cols-2 grid-cols-1">
+                    }}>
 
-                    {/* ── LEFT — Branding ── */}
-                    <div style={{
-                        background: '#0a0a0a',
-                        borderRight: '1px solid rgba(255,255,255,0.06)',
-                        padding: '72px 56px',
-                        display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-                        position: 'relative',
-                    }} className="hidden md:flex">
+                    {/* ── LEFT — Branding (desktop only) ── */}
+                    <div
+                        className="kc-brand-panel"
+                        style={{
+                            background: '#0a0a0a',
+                            borderRight: '1px solid rgba(255,255,255,0.06)',
+                            padding: '72px 56px',
+                            display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+                            position: 'relative',
+                        }}>
 
-                        {/* Gold left border */}
                         <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 2, background: '#c9a84c', opacity: 0.6 }} />
 
                         <div>
-                            {/* Logo */}
                             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 48 }}>
                                 <img src={Logo} style={{ width: 40, height: 40, objectFit: 'contain' }} alt="Logo" />
                                 <div>
@@ -180,7 +214,6 @@ export default function Register() {
                                 </div>
                             </div>
 
-                            {/* Headline */}
                             <h2 className="kc-display" style={{
                                 fontSize: 52, fontWeight: 300, color: '#fff',
                                 lineHeight: 1.0, letterSpacing: '-0.02em', marginBottom: 20
@@ -197,7 +230,6 @@ export default function Register() {
                             </p>
                         </div>
 
-                        {/* Benefit list */}
                         <div style={{ marginTop: 48 }}>
                             {[
                                 { num: '01', text: 'Akses semua event kompetisi' },
@@ -222,22 +254,44 @@ export default function Register() {
                     </div>
 
                     {/* ── RIGHT — Form ── */}
-                    <div style={{ background: '#111', padding: '64px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <div
+                        className="kc-form-panel"
+                        style={{ background: '#111', padding: '64px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+
+                        {/* Mobile-only logo strip */}
+                        <div
+                            className="kc-mobile-logo"
+                            style={{
+                                display: 'none',
+                                alignItems: 'center', gap: 12, marginBottom: 36,
+                                paddingBottom: 24,
+                                borderBottom: '1px solid rgba(255,255,255,0.06)',
+                            }}>
+                            <img src={Logo} style={{ width: 32, height: 32, objectFit: 'contain' }} alt="Logo" />
+                            <div>
+                                <p className="kc-display" style={{ fontSize: 17, fontWeight: 600, color: '#fff', lineHeight: 1 }}>
+                                    Website Event
+                                </p>
+                                <p style={{ fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500, marginTop: 3 }}>
+                                    Design · Fly · Compete
+                                </p>
+                            </div>
+                        </div>
 
                         {/* Header */}
-                        <div style={{ marginBottom: 40 }}>
+                        <div style={{ marginBottom: 32 }}>
                             <span style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500 }}>
                                 ✦ Pendaftaran Baru
                             </span>
-                            <h1 className="kc-display" style={{ fontSize: 40, fontWeight: 300, color: '#fff', lineHeight: 1.05, letterSpacing: '-0.02em', marginTop: 10 }}>
+                            <h1 className="kc-display" style={{ fontSize: 36, fontWeight: 300, color: '#fff', lineHeight: 1.05, letterSpacing: '-0.02em', marginTop: 8 }}>
                                 Buat Akun
                             </h1>
-                            <div style={{ width: 40, height: 1, background: '#c9a84c', marginTop: 16 }} />
+                            <div style={{ width: 36, height: 1, background: '#c9a84c', marginTop: 14 }} />
                         </div>
 
                         <form onSubmit={submit}>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                                {fields.map((field, i) => (
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                                {fields.map((field) => (
                                     <div key={field.id}>
                                         <label htmlFor={field.id} className="kc-label">{field.label}</label>
                                         <input
@@ -252,7 +306,7 @@ export default function Register() {
                                             required
                                         />
                                         {errors[field.key] && (
-                                            <p style={{ fontSize: 12, color: '#f87171', marginTop: 6, fontWeight: 300 }}>
+                                            <p style={{ fontSize: 11, color: '#f87171', marginTop: 5, fontWeight: 300, letterSpacing: '0.04em' }}>
                                                 {errors[field.key]}
                                             </p>
                                         )}
@@ -260,12 +314,10 @@ export default function Register() {
                                 ))}
                             </div>
 
-                            {/* Terms note */}
-                            <p style={{ fontSize: 11, color: '#3a3a3a', letterSpacing: '0.04em', lineHeight: 1.6, margin: '24px 0' }}>
+                            <p style={{ fontSize: 11, color: '#3a3a3a', letterSpacing: '0.04em', lineHeight: 1.6, margin: '22px 0' }}>
                                 Dengan mendaftar, kamu menyetujui syarat dan ketentuan kompetisi yang berlaku.
                             </p>
 
-                            {/* Submit */}
                             <motion.button
                                 type="submit"
                                 disabled={processing}
@@ -276,8 +328,7 @@ export default function Register() {
                                 {!processing && <ArrowRight size={14} />}
                             </motion.button>
 
-                            {/* Login link */}
-                            <div style={{ marginTop: 24, paddingTop: 24, borderTop: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
+                            <div style={{ marginTop: 22, paddingTop: 22, borderTop: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
                                 <span style={{ fontSize: 12, color: '#3a3a3a', letterSpacing: '0.06em' }}>Sudah punya akun?{' '}</span>
                                 <Link href={route('login')} className="kc-link-gold">
                                     Masuk Sekarang →

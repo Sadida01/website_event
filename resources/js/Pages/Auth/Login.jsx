@@ -6,7 +6,7 @@ import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Logo from '@/Assets/logo.png';
 
 const styles = `
@@ -87,29 +87,49 @@ const styles = `
   }
   .kc-link-gold:hover { color: #e0c070; }
 
-  .kc-checkbox {
-    width: 16px;
-    height: 16px;
-    border: 1px solid rgba(255,255,255,0.15);
-    background: transparent;
-    border-radius: 0;
-    accent-color: #c9a84c;
-    cursor: pointer;
-  }
+  /* ═══════════════════════════
+     MOBILE OVERRIDES
+     ═══════════════════════════ */
+  @media (max-width: 767px) {
 
-  .kc-divider-v {
-    position: absolute;
-    top: 10%;
-    bottom: 10%;
-    left: 50%;
-    width: 1px;
-    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.06), transparent);
-  }
+    /* Page wrap: no centering, allow scroll */
+    .kc-page-wrap {
+      align-items: flex-start !important;
+      padding: 0 !important;
+    }
 
-  .kc-stat-item {
-    text-align: center;
-    padding: 20px 0;
-    border-top: 1px solid rgba(255,255,255,0.06);
+    /* Card: single column, no border/shadow */
+    .kc-card {
+      grid-template-columns: 1fr !important;
+      border: none !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+
+    /* Hide branding panel */
+    .kc-brand-panel { display: none !important; }
+
+    /* Form panel: full viewport height, comfortable padding */
+    .kc-form-panel {
+      padding: 48px 24px 40px !important;
+      min-height: 100vh !important;
+      justify-content: flex-start !important;
+    }
+
+    /* Mobile logo strip */
+    .kc-mobile-logo { display: flex !important; }
+
+    /* Hide corner labels */
+    .kc-corner-label { display: none !important; }
+
+    /* Hide gold accents */
+    .kc-gold-accent { display: none !important; }
+
+    /* Remember / forgot row: stack on very narrow */
+    .kc-remember-row {
+      flex-wrap: wrap !important;
+      gap: 12px !important;
+    }
   }
 `;
 
@@ -130,17 +150,19 @@ export default function Login({ status, canResetPassword }) {
             <Head title="Login" />
             <style>{styles}</style>
 
-            <div className="kc-login-root" style={{
-                minHeight: '100vh',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: '#0e0e0e',
-                padding: '40px 24px',
-                position: 'relative',
-                overflow: 'hidden',
-                fontFamily: "'DM Sans', sans-serif",
-            }}>
+            <div
+                className="kc-login-root kc-page-wrap"
+                style={{
+                    minHeight: '100vh',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    background: '#0e0e0e',
+                    padding: '40px 24px',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    fontFamily: "'DM Sans', sans-serif",
+                }}>
 
                 {/* Grain texture overlay */}
                 <div style={{
@@ -149,33 +171,21 @@ export default function Login({ status, canResetPassword }) {
                     backgroundSize: '200px'
                 }} />
 
-                {/* Gold vertical accent — top */}
-                <div style={{
-                    position: 'absolute', top: 0, left: '50%', width: 1, height: '30vh',
-                    background: 'linear-gradient(to bottom, transparent, #c9a84c)',
-                    opacity: 0.25, pointerEvents: 'none'
-                }} />
-                {/* Gold vertical accent — bottom */}
-                <div style={{
-                    position: 'absolute', bottom: 0, left: '50%', width: 1, height: '30vh',
-                    background: 'linear-gradient(to top, transparent, #c9a84c)',
-                    opacity: 0.25, pointerEvents: 'none'
-                }} />
+                {/* Gold vertical accents */}
+                <div className="kc-gold-accent" style={{ position: 'absolute', top: 0, left: '50%', width: 1, height: '30vh', background: 'linear-gradient(to bottom, transparent, #c9a84c)', opacity: 0.25, pointerEvents: 'none' }} />
+                <div className="kc-gold-accent" style={{ position: 'absolute', bottom: 0, left: '50%', width: 1, height: '30vh', background: 'linear-gradient(to top, transparent, #c9a84c)', opacity: 0.25, pointerEvents: 'none' }} />
 
-                {/* Subtle corner text */}
-                <div style={{
-                    position: 'absolute', top: 32, left: 40,
-                    fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
-                    color: '#2a2a2a', fontWeight: 500, pointerEvents: 'none'
-                }}>Design · Fly · Compete</div>
-                <div style={{
-                    position: 'absolute', top: 32, right: 40,
-                    fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
-                    color: '#2a2a2a', fontWeight: 500, pointerEvents: 'none'
-                }}>© {new Date().getFullYear()}</div>
+                {/* Corner labels */}
+                <div className="kc-corner-label" style={{ position: 'absolute', top: 32, left: 40, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2a2a2a', fontWeight: 500 }}>
+                    Design · Fly · Compete
+                </div>
+                <div className="kc-corner-label" style={{ position: 'absolute', top: 32, right: 40, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2a2a2a', fontWeight: 500 }}>
+                    © {new Date().getFullYear()}
+                </div>
 
                 {/* Main card */}
                 <motion.div
+                    className="kc-card"
                     initial={{ opacity: 0, y: 32 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -186,22 +196,21 @@ export default function Login({ status, canResetPassword }) {
                         gridTemplateColumns: '1fr 1fr',
                         border: '1px solid rgba(255,255,255,0.07)',
                         overflow: 'hidden',
-                    }}
-                    className="md:grid-cols-2 grid-cols-1">
+                    }}>
 
-                    {/* ── LEFT — Branding ── */}
-                    <div style={{
-                        background: '#0a0a0a',
-                        borderRight: '1px solid rgba(255,255,255,0.06)',
-                        padding: '72px 56px',
-                        display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-                        position: 'relative',
-                    }} className="hidden md:flex">
+                    {/* ── LEFT — Branding (desktop only) ── */}
+                    <div
+                        className="kc-brand-panel"
+                        style={{
+                            background: '#0a0a0a',
+                            borderRight: '1px solid rgba(255,255,255,0.06)',
+                            padding: '72px 56px',
+                            display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+                            position: 'relative',
+                        }}>
 
-                        {/* Gold left border accent */}
                         <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 2, background: '#c9a84c', opacity: 0.6 }} />
 
-                        {/* Logo + name */}
                         <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 48 }}>
                                 <img src={Logo} style={{ width: 40, height: 40, objectFit: 'contain' }} alt="Logo" />
@@ -215,7 +224,6 @@ export default function Login({ status, canResetPassword }) {
                                 </div>
                             </div>
 
-                            {/* Big editorial headline */}
                             <h2 className="kc-display" style={{
                                 fontSize: 52, fontWeight: 300, color: '#fff',
                                 lineHeight: 1.0, letterSpacing: '-0.02em', marginBottom: 20
@@ -225,7 +233,6 @@ export default function Login({ status, canResetPassword }) {
                                 <em style={{ fontStyle: 'italic', color: '#c9a84c' }}>Kembali</em>
                             </h2>
 
-                            {/* Gold divider */}
                             <div style={{ width: 40, height: 1, background: '#c9a84c', marginBottom: 20 }} />
 
                             <p style={{ fontSize: 13, color: '#5a5a5a', lineHeight: 1.9, fontWeight: 300, maxWidth: 260 }}>
@@ -233,18 +240,16 @@ export default function Login({ status, canResetPassword }) {
                             </p>
                         </div>
 
-                        {/* Stats at bottom */}
+                        {/* Stats */}
                         <div style={{ marginTop: 48 }}>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1, background: 'rgba(255,255,255,0.05)' }}>
                                 {[
                                     { value: '1200+', label: 'Peserta' },
-                                    { value: '48+', label: 'Event' },
-                                    { value: '98%', label: 'Kepuasan' },
-                                    { value: '34', label: 'Kota' },
+                                    { value: '48+',   label: 'Event' },
+                                    { value: '98%',   label: 'Kepuasan' },
+                                    { value: '34',    label: 'Kota' },
                                 ].map((s, i) => (
-                                    <div key={i} style={{
-                                        background: '#0a0a0a', padding: '20px 16px', textAlign: 'center'
-                                    }}>
+                                    <div key={i} style={{ background: '#0a0a0a', padding: '20px 16px', textAlign: 'center' }}>
                                         <div className="kc-display" style={{ fontSize: 28, fontWeight: 300, color: '#fff', lineHeight: 1 }}>{s.value}</div>
                                         <div style={{ fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#4a4a4a', marginTop: 6, fontWeight: 500 }}>{s.label}</div>
                                     </div>
@@ -254,22 +259,45 @@ export default function Login({ status, canResetPassword }) {
                     </div>
 
                     {/* ── RIGHT — Form ── */}
-                    <div style={{ background: '#111', padding: '72px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <div
+                        className="kc-form-panel"
+                        style={{ background: '#111', padding: '72px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+
+                        {/* Mobile-only logo strip */}
+                        <div
+                            className="kc-mobile-logo"
+                            style={{
+                                display: 'none',
+                                alignItems: 'center', gap: 12,
+                                marginBottom: 36,
+                                paddingBottom: 24,
+                                borderBottom: '1px solid rgba(255,255,255,0.06)',
+                            }}>
+                            <img src={Logo} style={{ width: 32, height: 32, objectFit: 'contain' }} alt="Logo" />
+                            <div>
+                                <p className="kc-display" style={{ fontSize: 17, fontWeight: 600, color: '#fff', lineHeight: 1 }}>
+                                    Website Event
+                                </p>
+                                <p style={{ fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500, marginTop: 3 }}>
+                                    Design · Fly · Compete
+                                </p>
+                            </div>
+                        </div>
 
                         {/* Header */}
-                        <div style={{ marginBottom: 48 }}>
+                        <div style={{ marginBottom: 36 }}>
                             <span style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500 }}>
                                 ✦ Portal Masuk
                             </span>
-                            <h1 className="kc-display" style={{ fontSize: 40, fontWeight: 300, color: '#fff', lineHeight: 1.05, letterSpacing: '-0.02em', marginTop: 10 }}>
+                            <h1 className="kc-display" style={{ fontSize: 36, fontWeight: 300, color: '#fff', lineHeight: 1.05, letterSpacing: '-0.02em', marginTop: 8 }}>
                                 Log In
                             </h1>
-                            <div style={{ width: 40, height: 1, background: '#c9a84c', marginTop: 16 }} />
+                            <div style={{ width: 36, height: 1, background: '#c9a84c', marginTop: 14 }} />
                         </div>
 
                         {status && (
                             <div style={{
-                                marginBottom: 24, fontSize: 13, color: '#6ee7b7',
+                                marginBottom: 20, fontSize: 13, color: '#6ee7b7',
                                 background: 'rgba(110,231,183,0.08)',
                                 border: '1px solid rgba(110,231,183,0.15)',
                                 padding: '12px 16px', fontWeight: 300
@@ -279,7 +307,7 @@ export default function Login({ status, canResetPassword }) {
                         )}
 
                         <form onSubmit={submit}>
-                            <div style={{ marginBottom: 24 }}>
+                            <div style={{ marginBottom: 20 }}>
                                 <label htmlFor="email" className="kc-label">Alamat Email</label>
                                 <input
                                     id="email" type="email" value={data.email}
@@ -289,11 +317,11 @@ export default function Login({ status, canResetPassword }) {
                                     onChange={(e) => setData('email', e.target.value)}
                                 />
                                 {errors.email && (
-                                    <p style={{ fontSize: 12, color: '#f87171', marginTop: 6, fontWeight: 300 }}>{errors.email}</p>
+                                    <p style={{ fontSize: 11, color: '#f87171', marginTop: 5, fontWeight: 300 }}>{errors.email}</p>
                                 )}
                             </div>
 
-                            <div style={{ marginBottom: 24 }}>
+                            <div style={{ marginBottom: 20 }}>
                                 <label htmlFor="password" className="kc-label">Kata Sandi</label>
                                 <input
                                     id="password" type="password" value={data.password}
@@ -303,12 +331,14 @@ export default function Login({ status, canResetPassword }) {
                                     onChange={(e) => setData('password', e.target.value)}
                                 />
                                 {errors.password && (
-                                    <p style={{ fontSize: 12, color: '#f87171', marginTop: 6, fontWeight: 300 }}>{errors.password}</p>
+                                    <p style={{ fontSize: 11, color: '#f87171', marginTop: 5, fontWeight: 300 }}>{errors.password}</p>
                                 )}
                             </div>
 
                             {/* Remember + Forgot */}
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
+                            <div
+                                className="kc-remember-row"
+                                style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28 }}>
                                 <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
                                     <Checkbox
                                         name="remember"
@@ -326,7 +356,6 @@ export default function Login({ status, canResetPassword }) {
                                 )}
                             </div>
 
-                            {/* Submit */}
                             <motion.button
                                 type="submit"
                                 disabled={processing}
@@ -337,8 +366,7 @@ export default function Login({ status, canResetPassword }) {
                                 {!processing && <ArrowRight size={14} />}
                             </motion.button>
 
-                            {/* Register link */}
-                            <div style={{ marginTop: 28, paddingTop: 28, borderTop: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
+                            <div style={{ marginTop: 24, paddingTop: 24, borderTop: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
                                 <span style={{ fontSize: 12, color: '#3a3a3a', letterSpacing: '0.06em' }}>Belum punya akun?{' '}</span>
                                 <Link href={route('register')} className="kc-link-gold">
                                     Daftar Gratis →

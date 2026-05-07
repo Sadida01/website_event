@@ -2,7 +2,7 @@ import JuryLayout from '@/Layouts/JuryLayout';
 import { Head, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Tag, AlertCircle, Info } from 'lucide-react';
+import { Tag, ChevronDown, ChevronUp } from 'lucide-react';
 
 const styles = `
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
@@ -20,13 +20,13 @@ const styles = `
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 18px 24px;
+    padding: 14px 16px;
     border-bottom: 1px solid #e8e4de;
   }
 
   /* Submission list rows */
   .kc-sub-row {
-    padding: 14px 20px;
+    padding: 12px 16px;
     border-bottom: 1px solid #f5f1eb;
     cursor: pointer;
     transition: background 0.15s;
@@ -36,8 +36,8 @@ const styles = `
   .kc-sub-row:hover { background: #faf8f5; }
   .kc-sub-row.active {
     background: #faf8f5;
-    border-left: 2px solid #c9a84c;
-    padding-left: 18px;
+    border-left: 3px solid #c9a84c;
+    padding-left: 13px;
   }
 
   .kc-status-tag {
@@ -55,9 +55,9 @@ const styles = `
   /* Score form */
   .kc-score-input {
     font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     border: 1px solid #e8e4de;
-    padding: 9px 12px;
+    padding: 10px 12px;
     background: #faf8f5;
     color: #1a1a1a;
     outline: none;
@@ -65,15 +65,16 @@ const styles = `
     transition: border-color 0.2s, background 0.2s;
     border-radius: 0;
     font-weight: 400;
+    -webkit-appearance: none;
   }
   .kc-score-input:focus { border-color: #c9a84c; background: #fff; }
   .kc-score-input::placeholder { color: #c0bbb4; }
 
   .kc-criteria-block {
     border: 1px solid #e8e4de;
-    padding: 14px 16px;
+    padding: 14px 14px;
     background: #faf8f5;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     transition: border-color 0.2s;
   }
   .kc-criteria-block:last-of-type { margin-bottom: 0; }
@@ -86,10 +87,12 @@ const styles = `
     color: #4a4a4a;
     margin-bottom: 8px;
     display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
   }
   .kc-criteria-meta {
     font-size: 9px; color: #9a9a9a; font-weight: 300;
     letter-spacing: 0.1em; text-transform: uppercase;
+    white-space: nowrap;
   }
 
   .kc-btn-save {
@@ -99,9 +102,10 @@ const styles = `
     background: #1a1a1a; color: #fff;
     font-size: 10px; font-weight: 500;
     letter-spacing: 0.16em; text-transform: uppercase;
-    padding: 13px 20px; border: none; cursor: pointer;
+    padding: 15px 20px; border: none; cursor: pointer;
     transition: background 0.2s; border-radius: 0;
     margin-top: 16px;
+    min-height: 48px;
   }
   .kc-btn-save:hover:not(:disabled) { background: #c9a84c; color: #1a1a1a; }
   .kc-btn-save:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -115,20 +119,88 @@ const styles = `
     display: inline-flex; align-items: center; gap: 4px;
   }
 
-  .kc-empty-state {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 56px 24px;
-    border: 1px dashed #e8e4de;
-    background: #faf8f5;
-    text-align: center;
-  }
-
   .kc-label {
     font-family: 'DM Sans', sans-serif;
     font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
     font-weight: 500; color: #9a9a9a;
     display: block; margin-bottom: 5px;
   }
+
+  /* ── Hero responsive ── */
+  .kc-hero {
+    background: #0e0e0e;
+    padding: 32px 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  @media (max-width: 640px) {
+    .kc-hero { padding: 24px 20px; margin-bottom: 16px; }
+    .kc-hero-title { font-size: 28px !important; }
+    .kc-hero-subtitle { font-size: 11px !important; max-width: 220px !important; }
+    .kc-hero-emoji { display: none !important; }
+  }
+
+  /* ── Layout grid responsive ── */
+  .kc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .kc-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+
+  /* ── Panel header responsive ── */
+  @media (max-width: 640px) {
+    .kc-panel-header { padding: 12px 14px; }
+    .kc-panel-header h2 { font-size: 16px !important; }
+    .kc-sub-row { padding: 10px 14px; }
+    .kc-sub-row.active { padding-left: 11px; }
+  }
+
+  /* ── Mobile form inline (accordion) ── */
+  .kc-score-inline {
+    overflow: hidden;
+    border-top: 1px solid #e8e4de;
+    background: #fff;
+  }
+  .kc-score-inline > div {
+    padding: 16px 14px;
+  }
+
+  /* ── Floating form panel (desktop only) ── */
+  @media (max-width: 768px) {
+    .kc-desktop-form { display: none !important; }
+  }
+  @media (min-width: 769px) {
+    .kc-mobile-accordion { display: none !important; }
+  }
+
+  /* ── Success flash ── */
+  .kc-success-banner {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: #0d9488;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── Spin animation ── */
+  @keyframes spin { to { transform: rotate(360deg); } }
 `;
 
 const stagger = { show: { transition: { staggerChildren: 0.06 } } };
@@ -139,6 +211,10 @@ const fadeUp  = {
 
 export default function ScoringShow({ event, submissions, criteria }) {
     const [selected, setSelected] = useState(null);
+
+    function handleSelect(sub) {
+        setSelected(prev => prev?.id === sub.id ? null : sub);
+    }
 
     return (
         <JuryLayout header={`Penilaian: ${event.title}`}>
@@ -152,16 +228,7 @@ export default function ScoringShow({ event, submissions, criteria }) {
                     initial={{ opacity: 0, y: -16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
-                    style={{
-                        background: '#0e0e0e',
-                        padding: '40px 40px',
-                        marginBottom: 32,
-                        position: 'relative',
-                        overflow: 'hidden',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                    }}>
+                    className="kc-hero">
                     <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 3, background: '#c9a84c' }} />
                     <div style={{
                         position: 'absolute', inset: 0, opacity: 0.03, pointerEvents: 'none',
@@ -172,27 +239,26 @@ export default function ScoringShow({ event, submissions, criteria }) {
                         <span style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500 }}>
                             ✦ Panel Juri
                         </span>
-                        <h1 className="kc-display" style={{ fontSize: 40, fontWeight: 300, color: '#fff', lineHeight: 1.05, letterSpacing: '-0.02em', margin: '8px 0 6px' }}>
+                        <h1 className="kc-display kc-hero-title" style={{ fontSize: 40, fontWeight: 300, color: '#fff', lineHeight: 1.05, letterSpacing: '-0.02em', margin: '6px 0 4px' }}>
                             Penilaian <em style={{ fontStyle: 'italic', color: '#c9a84c' }}>Karya</em>
                         </h1>
-                        <p style={{ fontSize: 13, color: '#5a5a5a', fontWeight: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 500 }}>
+                        <p className="kc-hero-subtitle" style={{ fontSize: 12, color: '#5a5a5a', fontWeight: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 400 }}>
                             {event.title}
                         </p>
                     </div>
                     <motion.div
                         animate={{ rotate: [0, 8, -4, 0], y: [0, -6, 0] }}
                         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                        className="hidden md:block"
-                        style={{ fontSize: 56, position: 'relative', zIndex: 1 }}>
+                        className="kc-hero-emoji"
+                        style={{ fontSize: 48, position: 'relative', zIndex: 1, flexShrink: 0, marginLeft: 16 }}>
                         ⭐
                     </motion.div>
                 </motion.div>
 
-                {/* ── 2-column layout ── */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, alignItems: 'start' }}
-                    className="grid-cols-1 lg:grid-cols-2">
+                {/* ── Layout ── */}
+                <div className="kc-grid">
 
-                    {/* ── Karya List ── */}
+                    {/* ── Karya List (dengan accordion mobile) ── */}
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -212,7 +278,8 @@ export default function ScoringShow({ event, submissions, criteria }) {
                                 background: '#faf8f5', border: '1px solid #e8e4de',
                                 fontSize: 11, fontWeight: 500, color: '#9a9a9a',
                                 letterSpacing: '0.1em', textTransform: 'uppercase',
-                                padding: '5px 14px', fontFamily: "'DM Sans', sans-serif",
+                                padding: '5px 12px', fontFamily: "'DM Sans', sans-serif",
+                                flexShrink: 0,
                             }}>
                                 {submissions.length} karya
                             </div>
@@ -220,32 +287,20 @@ export default function ScoringShow({ event, submissions, criteria }) {
 
                         <motion.div initial="hidden" animate="show" variants={stagger}>
                             {submissions.map((sub) => (
-                                <motion.div
+                                <MobileAccordionRow
                                     key={sub.id}
-                                    variants={fadeUp}
-                                    onClick={() => setSelected(sub)}
-                                    className={`kc-sub-row${selected?.id === sub.id ? ' active' : ''}`}>
-                                    <p style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a', marginBottom: 4 }}>
-                                        {sub.title}
-                                    </p>
-                                    <p style={{ fontSize: 11, color: '#9a9a9a', fontWeight: 300, marginBottom: 8 }}>
-                                        {sub.registration.user.name}
-                                        <span style={{ margin: '0 6px', color: '#e8e4de' }}>·</span>
-                                        <span className="kc-tag-small" style={{ verticalAlign: 'middle' }}>
-                                            <Tag size={8} /> {sub.registration.category.name}
-                                        </span>
-                                    </p>
-                                    <span className={`kc-status-tag ${sub.my_scores_count > 0 ? 'scored' : 'unscored'}`}>
-                                        <span className="kc-status-dot" style={{ background: sub.my_scores_count > 0 ? '#10b981' : '#f59e0b' }} />
-                                        {sub.my_scores_count > 0 ? 'Sudah Dinilai' : 'Belum Dinilai'}
-                                    </span>
-                                </motion.div>
+                                    sub={sub}
+                                    isSelected={selected?.id === sub.id}
+                                    onToggle={() => handleSelect(sub)}
+                                    criteria={criteria}
+                                    event={event}
+                                />
                             ))}
                         </motion.div>
                     </motion.div>
 
-                    {/* ── Score Form / Empty State ── */}
-                    <div>
+                    {/* ── Desktop: Score Form di kolom kanan ── */}
+                    <div className="kc-desktop-form">
                         <AnimatePresence mode="wait">
                             {selected ? (
                                 <motion.div
@@ -261,7 +316,14 @@ export default function ScoringShow({ event, submissions, criteria }) {
                                     key="empty"
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
-                                    className="kc-empty-state hidden lg:flex">
+                                    style={{
+                                        display: 'flex', flexDirection: 'column',
+                                        alignItems: 'center', justifyContent: 'center',
+                                        padding: '56px 24px',
+                                        border: '1px dashed #e8e4de',
+                                        background: '#faf8f5',
+                                        textAlign: 'center',
+                                    }}>
                                     <motion.div
                                         animate={{ y: [0, -8, 0] }}
                                         transition={{ duration: 3, repeat: Infinity }}
@@ -280,68 +342,60 @@ export default function ScoringShow({ event, submissions, criteria }) {
     );
 }
 
-/* ══ SUBMISSION CARD ══ */
-function SubmissionCard({ sub, index, isSelected, onSelect }) {
-    const isScored = sub.my_scores_count > 0;
+/* ══ ROW WITH MOBILE ACCORDION ══ */
+function MobileAccordionRow({ sub, isSelected, onToggle, criteria, event }) {
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.04 }}
-            onClick={onSelect}
-            whileHover={{ x: 3 }}
-            whileTap={{ scale: 0.99 }}
-            className={`p-4 rounded-2xl border-2 cursor-pointer transition-all duration-200
-                        ${isSelected
-                            ? 'border-teal-400 bg-teal-50/60 shadow-md shadow-teal-100'
-                            : 'border-gray-100 bg-white hover:border-teal-200 hover:shadow-sm'}`}>
-
-            <div className="flex items-start gap-3">
-                {/* Avatar */}
-                <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm
-                                 font-bold text-white shrink-0 shadow-sm
-                                 ${isSelected
-                                     ? 'bg-gradient-to-br from-teal-400 to-cyan-500'
-                                     : 'bg-gradient-to-br from-gray-300 to-gray-400'}`}>
-                    {sub.registration?.user?.name?.charAt(0).toUpperCase() ?? '?'}
-                </div>
-
-                <div className="flex-1 min-w-0">
-                    <p className="font-bold text-gray-800 text-sm truncate">{sub.title}</p>
-                    <p className="text-xs text-gray-400 mt-0.5 truncate">
-                        {sub.registration?.user?.name}
-                        <span className="mx-1.5 text-gray-300">·</span>
-                        {sub.registration?.category?.name}
+        <motion.div variants={fadeUp}>
+            {/* Row utama — klik untuk toggle */}
+            <div
+                onClick={onToggle}
+                className={`kc-sub-row${isSelected ? ' active' : ''}`}
+                style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                    <p style={{ fontSize: 13, fontWeight: 500, color: '#1a1a1a', marginBottom: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {sub.title}
                     </p>
+                    <p style={{ fontSize: 11, color: '#9a9a9a', fontWeight: 300, marginBottom: 8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {sub.registration.user.name}
+                        <span style={{ margin: '0 5px', color: '#e8e4de' }}>·</span>
+                        <span className="kc-tag-small" style={{ verticalAlign: 'middle' }}>
+                            <Tag size={8} /> {sub.registration.category.name}
+                        </span>
+                    </p>
+                    <span className={`kc-status-tag ${sub.my_scores_count > 0 ? 'scored' : 'unscored'}`}>
+                        <span className="kc-status-dot" style={{ background: sub.my_scores_count > 0 ? '#10b981' : '#f59e0b' }} />
+                        {sub.my_scores_count > 0 ? 'Sudah Dinilai' : 'Belum Dinilai'}
+                    </span>
                 </div>
 
+                {/* Chevron indicator — hanya muncul di mobile */}
+                <div className="kc-mobile-accordion" style={{ flexShrink: 0, marginTop: 2, color: '#c9a84c' }}>
+                    {isSelected ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                </div>
+            </div>
+
+            {/* Accordion form — hanya muncul di mobile, di bawah row */}
+            <AnimatePresence initial={false}>
                 {isSelected && (
-                    <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}
-                        transition={{ type: 'spring', stiffness: 300 }}>
-                        <ChevronRight className="w-4 h-4 text-teal-500 shrink-0" />
+                    <motion.div
+                        className="kc-score-inline kc-mobile-accordion"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
+                        <div>
+                            <ScoreForm submission={sub} criteria={criteria} event={event} />
+                        </div>
                     </motion.div>
                 )}
-            </div>
-
-            <div className="mt-2.5">
-                <span className={`inline-flex items-center gap-1 text-xs px-2.5 py-1
-                                  rounded-full font-semibold border
-                                  ${isScored
-                                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                      : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
-                    <motion.span animate={{ scale: isScored ? [1,1.3,1] : 1 }}
-                        transition={{ duration: 1.5, repeat: isScored ? Infinity : 0 }}
-                        className={`w-1.5 h-1.5 rounded-full ${isScored ? 'bg-emerald-500' : 'bg-amber-500'}`} />
-                    {isScored ? `Sudah Dinilai (${sub.my_scores_count})` : 'Belum Dinilai'}
-                </span>
-            </div>
+            </AnimatePresence>
         </motion.div>
     );
 }
 
 /* ══ SCORE FORM ══ */
 function ScoreForm({ submission, criteria, event }) {
-    const { data, setData, post, processing, wasSuccessful } = useForm({
+    const { data, setData, post, processing, wasSuccessful, reset } = useForm({
         scores: criteria.map(c => ({
             criteria_id: c.id,
             score:       0,
@@ -354,52 +408,65 @@ function ScoreForm({ submission, criteria, event }) {
         post(route('jury.submissions.score', submission.id));
     }
 
-    const totalWeighted = criteria.reduce((sum, c, i) => {
-        return sum + (Number(data.scores[i]?.score) || 0) * c.weight;
-    }, 0);
-    const maxWeighted = criteria.reduce((sum, c) => sum + c.max_score * c.weight, 0);
-    const overallPct  = maxWeighted > 0 ? Math.round((totalWeighted / maxWeighted) * 100) : 0;
-
     return (
-        <div className="kc-panel">
-            <div className="kc-panel-header">
-                <div>
-                    <span style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500 }}>
-                        ✦ Form Penilaian
-                    </span>
-                    <h2 className="kc-display" style={{ fontSize: 18, fontWeight: 400, color: '#1a1a1a', marginTop: 2, maxWidth: 260, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {submission.title}
-                    </h2>
+        <div>
+            {/* Header — hanya tampil di desktop (di dalam panel kanan) */}
+            <div className="kc-desktop-form">
+                <div className="kc-panel-header">
+                    <div>
+                        <span style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500 }}>
+                            ✦ Form Penilaian
+                        </span>
+                        <h2 className="kc-display" style={{ fontSize: 18, fontWeight: 400, color: '#1a1a1a', marginTop: 2, maxWidth: 260, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            {submission.title}
+                        </h2>
+                    </div>
                 </div>
             </div>
 
-            <div style={{ padding: '20px 24px' }}>
-                {/* Description */}
-                {submission.description && (
-                    <p style={{ fontSize: 12, color: '#6b6b6b', fontWeight: 300, lineHeight: 1.6, marginBottom: 16 }}>
-                        {submission.description}
-                    </p>
+            {/* Header mobile — lebih kecil */}
+            <div className="kc-mobile-accordion" style={{ padding: '10px 14px 0', borderBottom: '1px solid #f5f1eb', marginBottom: 4 }}>
+                <span style={{ fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#c9a84c', fontWeight: 500 }}>
+                    ✦ Form Penilaian
+                </span>
+            </div>
+
+            <div style={{ padding: '16px 14px' }}>
+                {wasSuccessful && (
+                    <div className="kc-success-banner">
+                        <span>✓</span>
+                        <span>Penilaian berhasil disimpan</span>
+                    </div>
                 )}
 
-                {/* Photo */}
+                {/* Foto */}
                 {submission.photo_url && (
-                    <div style={{ marginBottom: 20, border: '1px solid #e8e4de', overflow: 'hidden' }}>
+                    <div style={{ marginBottom: 16, border: '1px solid #e8e4de', overflow: 'hidden' }}>
                         <img
                             src={`/storage/${submission.photo_url}`}
                             alt="Foto karya"
-                            style={{ width: '100%', maxHeight: 200, objectFit: 'cover', display: 'block' }}
+                            style={{ width: '100%', maxHeight: 180, objectFit: 'cover', display: 'block' }}
                         />
                     </div>
                 )}
 
-                {/* Criteria form */}
+                {/* Deskripsi */}
+                {submission.description && (
+                    <p style={{ fontSize: 12, color: '#6b6b6b', fontWeight: 300, lineHeight: 1.6, marginBottom: 14 }}>
+                        {submission.description}
+                    </p>
+                )}
+
+                {/* Kriteria */}
                 <form onSubmit={submit}>
                     {criteria.map((criterion, i) => (
                         <div key={criterion.id} className="kc-criteria-block">
                             <div className="kc-criteria-label">
-                                <span>{criterion.name}</span>
+                                <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                    {criterion.name}
+                                </span>
                                 <span className="kc-criteria-meta">
-                                    Maks {criterion.max_score} · Bobot {criterion.weight}×
+                                    Maks {criterion.max_score} · ×{criterion.weight}
                                 </span>
                             </div>
                             <label className="kc-label">Nilai</label>
@@ -415,6 +482,7 @@ function ScoreForm({ submission, criteria, event }) {
                                 }}
                                 className="kc-score-input"
                                 style={{ marginBottom: 10 }}
+                                inputMode="numeric"
                             />
                             <label className="kc-label">Komentar (opsional)</label>
                             <textarea

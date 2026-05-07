@@ -197,6 +197,7 @@ function ResultItem({ result }) {
                             #{rank}
                         </div>
                     )}
+  
 
                     <div className="kc-display kc-score">
                         {score > 0 ? score.toFixed(1) : '—'}
